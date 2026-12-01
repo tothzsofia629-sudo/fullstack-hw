@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { Sensor, SensorType } from '../types.ts'
 
 const SENSOR_TYPE_LABELS: Record<SensorType, string> = {
@@ -22,7 +23,9 @@ export function SensorTable({ sensors }: SensorTableProps) {
       <tbody>
         {sensors.map((sensor) => (
           <tr key={sensor.id}>
-            <td>{sensor.name}</td>
+            <td>
+              <Link to={`/sensors/${sensor.id}`}>{sensor.name}</Link>
+            </td>
             <td>{SENSOR_TYPE_LABELS[sensor.type]}</td>
           </tr>
         ))}

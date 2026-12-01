@@ -5,3 +5,12 @@ export type Sensor = {
   name: string
   type: SensorType
 }
+
+export type SensorReading = {
+  id: number
+  sensorId: string
+  value: number
+  timestamp: string
+}
+
+export type NewSensorReading = Omit<SensorReading, 'id'>
