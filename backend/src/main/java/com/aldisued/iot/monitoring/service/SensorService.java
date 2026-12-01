@@ -4,6 +4,8 @@ import com.aldisued.iot.monitoring.dto.SensorDto;
 import com.aldisued.iot.monitoring.entity.Sensor;
 import com.aldisued.iot.monitoring.exception.SensorNameAlreadyExistsException;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
+import java.util.List;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,5 +27,9 @@ public class SensorService {
         sensor.name(),
         sensor.type()
     ));
+  }
+
+  public List<Sensor> findAllSensors() {
+    return sensorRepository.findAll(Sort.by("name"));
   }
 }
