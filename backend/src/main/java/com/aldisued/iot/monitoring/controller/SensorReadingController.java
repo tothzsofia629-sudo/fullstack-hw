@@ -3,6 +3,7 @@ package com.aldisued.iot.monitoring.controller;
 import com.aldisued.iot.monitoring.dto.SensorReadingDto;
 import com.aldisued.iot.monitoring.dto.SensorReadingResponse;
 import com.aldisued.iot.monitoring.service.SensorReadingService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,7 +20,8 @@ public class SensorReadingController {
   }
 
   @PostMapping
-  public SensorReadingResponse saveSensorReading(@RequestBody SensorReadingDto sensorReadingDto) {
+  public SensorReadingResponse saveSensorReading(
+      @Valid @RequestBody SensorReadingDto sensorReadingDto) {
     return SensorReadingResponse.from(sensorReadingService.saveSensorReading(sensorReadingDto));
   }
 }
