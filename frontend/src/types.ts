@@ -14,3 +14,10 @@ export type SensorReading = {
 }
 
 export type NewSensorReading = Omit<SensorReading, 'id'>
+
+export type Alert = {
+  id: number
+  sensorId: string
+  message: string
+  timestamp: string
+}

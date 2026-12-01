@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { formatTimestamp } from '../formatTimestamp.ts'
 import { useCreateSensorReading } from '../queries/useCreateSensorReading.ts'
 import { ErrorMessage } from './ErrorMessage.tsx'
 
@@ -74,8 +75,7 @@ export function SensorReadingForm({ sensorId }: SensorReadingFormProps) {
       )}
       {createReading.isSuccess && (
         <p role="status">
-          Saved {createReading.data.value} at{' '}
-          {new Date(createReading.data.timestamp).toLocaleString()}.
+          Saved {createReading.data.value} at {formatTimestamp(createReading.data.timestamp)}.
         </p>
       )}
     </form>

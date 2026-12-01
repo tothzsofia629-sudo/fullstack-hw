@@ -1,4 +1,5 @@
 import { ApiError } from '../api/http.ts'
+import { formatTimestamp } from '../formatTimestamp.ts'
 
 type ErrorMessageProps = {
   title: string
@@ -21,7 +22,7 @@ export function ErrorMessage({ title, error }: ErrorMessageProps) {
             <dt>Request</dt>
             <dd>{error.request}</dd>
             <dt>Time</dt>
-            <dd>{error.occurredAt.toLocaleString()}</dd>
+            <dd>{formatTimestamp(error.occurredAt)}</dd>
           </dl>
         </details>
       )}
