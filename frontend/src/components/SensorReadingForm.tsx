@@ -53,7 +53,11 @@ export function SensorReadingForm({ sensorId }: SensorReadingFormProps) {
           aria-invalid={errors.value !== undefined}
           aria-describedby={errors.value ? 'reading-value-error' : undefined}
         />
-        {errors.value && <p id="reading-value-error">{errors.value}</p>}
+        {errors.value && (
+          <p id="reading-value-error" className="field-error">
+            {errors.value}
+          </p>
+        )}
       </div>
       <div>
         <label htmlFor="reading-timestamp">Timestamp</label>
@@ -65,7 +69,11 @@ export function SensorReadingForm({ sensorId }: SensorReadingFormProps) {
           aria-invalid={errors.timestamp !== undefined}
           aria-describedby={errors.timestamp ? 'reading-timestamp-error' : undefined}
         />
-        {errors.timestamp && <p id="reading-timestamp-error">{errors.timestamp}</p>}
+        {errors.timestamp && (
+          <p id="reading-timestamp-error" className="field-error">
+            {errors.timestamp}
+          </p>
+        )}
       </div>
       <button type="submit" disabled={createReading.isPending}>
         {createReading.isPending ? 'Saving…' : 'Save reading'}
