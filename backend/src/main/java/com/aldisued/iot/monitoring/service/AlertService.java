@@ -6,6 +6,7 @@ import com.aldisued.iot.monitoring.entity.Sensor;
 import com.aldisued.iot.monitoring.exception.SensorNotFoundException;
 import com.aldisued.iot.monitoring.repository.AlertRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -42,5 +43,9 @@ public class AlertService {
   public Optional<AlertDto> findLastAlertBySensorId(UUID sensorId) {
     return alertRepository.findLatestBySensorId(sensorId)
         .map(AlertDto::from);
+  }
+
+  public List<Alert> findLatestAlerts() {
+    return alertRepository.findTop50ByOrderByTimestampDescIdDesc();
   }
 }
