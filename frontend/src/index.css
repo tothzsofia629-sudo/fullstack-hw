@@ -1,0 +1,134 @@
+:root {
+  --primary-color: #001e78;
+  --accent-color: #00b4dc;
+  --highlight-color: #f39200;
+  --border-color: #d9dee8;
+  --table-header-color: #eef6fb;
+  --error-color: #c62828;
+  --success-color: #2e7d32;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 max(1rem, (100% - 60rem) / 2);
+  border-bottom: 4px solid var(--highlight-color);
+  background: var(--primary-color);
+  color: #fff;
+}
+
+header h1 {
+  font-size: 1.25rem;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a.active {
+  border-bottom-color: var(--accent-color);
+  font-weight: bold;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+a {
+  color: var(--primary-color);
+}
+
+section {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+th {
+  background: var(--table-header-color);
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 24rem;
+}
+
+form div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+input,
+button {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+input {
+  border: 1px solid var(--border-color);
+}
+
+button {
+  border: none;
+  background: var(--primary-color);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+[aria-invalid='true'] {
+  outline: 2px solid var(--error-color);
+}
+
+.field-error {
+  margin: 0;
+  color: var(--error-color);
+}
+
+[role='alert'] {
+  padding: 0 1rem;
+  border: 1px solid var(--error-color);
+  border-radius: 0.25rem;
+  color: var(--error-color);
+}
+
+[role='status'] {
+  color: var(--success-color);
+}
